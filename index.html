@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Learning Portal | Learn Web Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#home" class="logo">CodeLearning<span>Portal</span></a>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#lessons">Learning Area</a>
+            <a href="#progress">Progress</a>
+            <a href="#profile">Profile</a>
+        </nav>
+
+        <a href="#courses" class="header-button">Start Learning</a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero section-space" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">MY PERSONAL LEARNING SPACE</span>
+
+            <h1>Learn Web Development <span>One Step at a Time.</span></h1>
+
+            <p>
+                A simple place to learn HTML, CSS and JavaScript.
+                Learn new topics, practice regularly and track your progress.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#courses" class="primary-button">Explore Courses</a>
+                <a href="#lessons" class="secondary-button">Continue Learning</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-icon">💻</div>
+            <h3>Your Learning Journey</h3>
+            <p>Learn something new every day.</p>
+
+            <div class="hero-mini-list">
+                <span>✓ HTML Basics</span>
+                <span>✓ CSS Design</span>
+                <span>✓ JavaScript</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COURSES SECTION -->
+    <section class="courses-section section-space" id="courses">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT I AM LEARNING</span>
+            <h2>My Courses</h2>
+            <p>Choose a subject and continue your learning journey.</p>
+        </div>
+
+        <div class="course-grid">
+
+            <article class="course-card html-card">
+                <div class="course-icon">🌐</div>
+                <span class="course-label">COURSE 01</span>
+                <h3>HTML</h3>
+                <p>
+                    Learn the basic structure of websites and
+                    create your first web page.
+                </p>
+
+                <div class="course-bottom">
+                    <span>5 Chapters</span>
+                    <button onclick="openSubject('html')">Start Learning →</button>
+                </div>
+            </article>
+
+
+            <article class="course-card css-card">
+                <div class="course-icon">🎨</div>
+                <span class="course-label">COURSE 02</span>
+                <h3>CSS</h3>
+                <p>
+                    Learn colors, layouts, spacing and how to
+                    make beautiful websites.
+                </p>
+
+                <div class="course-bottom">
+                    <span>5 Chapters</span>
+                    <button onclick="openSubject('css')">Start Learning →</button>
+                </div>
+            </article>
+
+
+            <article class="course-card js-card">
+                <div class="course-icon">⚡</div>
+                <span class="course-label">COURSE 03</span>
+                <h3>JavaScript</h3>
+                <p>
+                    Learn programming basics and make your
+                    website interactive.
+                </p>
+
+                <div class="course-bottom">
+                    <span>5 Chapters</span>
+                    <button onclick="openSubject('javascript')">Start Learning →</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- LEARNING AREA -->
+    <section class="learning-section section-space" id="lessons">
+
+        <div class="section-heading">
+            <span class="eyebrow">YOUR CLASSROOM</span>
+            <h2>Learning Area</h2>
+            <p>Select a subject and chapter to start studying.</p>
+        </div>
+
+
+        <div class="learning-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+
+                <div class="sidebar-heading">
+                    <h3>My Subjects</h3>
+                    <p>Choose your course</p>
+                </div>
+
+                <div class="subject-list">
+                    <button class="subject-link" data-subject="html"
+                        onclick="openSubject('html')">
+                        <span>🌐</span> HTML
+                    </button>
+
+                    <button class="subject-link" data-subject="css"
+                        onclick="openSubject('css')">
+                        <span>🎨</span> CSS
+                    </button>
+
+                    <button class="subject-link" data-subject="javascript"
+                        onclick="openSubject('javascript')">
+                        <span>⚡</span> JavaScript
+                    </button>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-heading chapter-heading">
+                    <h3>Chapters</h3>
+                    <p id="chapterCount">Choose a subject first</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchChapter"
+                    class="search-input"
+                    placeholder="Search chapters..."
+                >
+
+                <div id="chapterList" class="chapter-list">
+                    <p class="empty-message">
+                        Select a subject to see its chapters.
+                    </p>
+                </div>
+
+            </aside>
+
+
+            <!-- LESSON CONTENT -->
+            <main class="lesson-panel">
+
+                <div class="lesson-header">
+                    <div>
+                        <span class="lesson-subject" id="subjectTitle">
+                            Welcome
+                        </span>
+
+                        <h2 id="chapterTitle">Start Your Learning</h2>
+                    </div>
+
+                    <span class="lesson-status" id="lessonStatus">
+                        Not Started
+                    </span>
+                </div>
+
+                <p class="lesson-description" id="subjectDescription">
+                    Choose a subject from the sidebar to begin.
+                </p>
+
+                <div class="lesson-divider"></div>
+
+                <div class="chapter-number" id="chapterNumber">
+                    Chapter 0
+                </div>
+
+                <div class="chapter-content" id="chapterContent">
+                    <h3>Welcome to CodeLearningPortal!</h3>
+
+                    <p>
+                        This is your personal learning space.
+                        Select HTML, CSS or JavaScript from the sidebar
+                        to explore the lessons.
+                    </p>
+                </div>
+
+                <div class="lesson-actions">
+                    <button class="navigation-button" id="previousBtn"
+                        onclick="previousChapter()" disabled>
+                        ← Previous
+                    </button>
+
+                    <button class="complete-button" id="completeBtn"
+                        onclick="completeChapter()" disabled>
+                        ✓ Mark as Complete
+                    </button>
+
+                    <button class="navigation-button next-button" id="nextBtn"
+                        onclick="nextChapter()" disabled>
+                        Next →
+                    </button>
+                </div>
+
+            </main>
+
+        </div>
+    </section>
+
+
+    <!-- PROGRESS SECTION -->
+    <section class="progress-section section-space" id="progress">
+
+        <div class="section-heading">
+            <span class="eyebrow">KEEP MOVING FORWARD</span>
+            <h2>My Learning Progress</h2>
+            <p>See how much you have completed so far.</p>
+        </div>
+
+
+        <div class="progress-container">
+
+            <div class="overall-progress">
+
+                <div class="progress-top">
+                    <div>
+                        <h3>Overall Progress</h3>
+                        <p>Your total learning achievement</p>
+                    </div>
+
+                    <strong id="progressText">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p class="completed-text" id="completedText">
+                    0 of 15 lessons completed
+                </p>
+
+            </div>
+
+
+            <div class="subject-progress-grid">
+
+                <div class="subject-progress-card">
+                    <div class="subject-progress-title">
+                        <h3>🌐 HTML</h3>
+                        <span id="htmlProgressText">0%</span>
+                    </div>
+
+                    <div class="small-progress-track">
+                        <div class="small-progress-fill html-fill"
+                            id="htmlProgressFill"></div>
+                    </div>
+
+                    <p id="htmlCompletedText">0 of 5 completed</p>
+                </div>
+
+
+                <div class="subject-progress-card">
+                    <div class="subject-progress-title">
+                        <h3>🎨 CSS</h3>
+                        <span id="cssProgressText">0%</span>
+                    </div>
+
+                    <div class="small-progress-track">
+                        <div class="small-progress-fill css-fill"
+                            id="cssProgressFill"></div>
+                    </div>
+
+                    <p id="cssCompletedText">0 of 5 completed</p>
+                </div>
+
+
+                <div class="subject-progress-card">
+                    <div class="subject-progress-title">
+                        <h3>⚡ JavaScript</h3>
+                        <span id="javascriptProgressText">0%</span>
+                    </div>
+
+                    <div class="small-progress-track">
+                        <div class="small-progress-fill js-fill"
+                            id="javascriptProgressFill"></div>
+                    </div>
+
+                    <p id="javascriptCompletedText">0 of 5 completed</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PROFILE SECTION -->
+    <section class="profile-section section-space" id="profile">
+
+        <div class="section-heading">
+            <span class="eyebrow">A LITTLE ABOUT ME</span>
+            <h2>My Profile</h2>
+            <p>The person behind this learning journey.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-image">
+                <img src="shakib.jpg" alt="Shakib Hossain">
+            </div>
+
+            <div class="profile-details">
+                <span class="profile-label">STUDENT PROFILE</span>
+                <h3>Shakib Hossain</h3>
+                <p class="profile-role">Web Development Student</p>
+
+                <p>
+                    I am learning web development step by step.
+                    My goal is to improve my programming skills
+                    and become a software developer.
+                </p>
+
+                <div class="profile-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="footer-logo">CodeLearning<span>Portal</span></a>
+
+        <p>Learn. Practice. Improve. Repeat.</p>
+
+        <small>© 2026 CodeLearningPortal. All rights reserved.</small>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
